@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kevin Lara - Creative Developer</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Additional styles for typing animation */
+        .typewriter {
+            overflow: hidden;
+            white-space: nowrap;
+            margin: 0 auto;
+            font-size: 1.5rem;
+            color: white;
+            min-height: 2em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .typewriter-text {
+            border-right: 2px solid white;
+            padding-right: 5px;
+            animation: blink-caret 1s infinite;
+        }
+
+        @keyframes blink-caret {
+            from, to { border-color: white; }
+            50% { border-color: transparent; }
+        }
+
+        .hero p {
+            margin-bottom: 2rem;
+            opacity: 1 !important;
+            animation: none !important;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">KL</div>
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="skills.html">Skills</a></li>
+                <li><a href="projects.html">Projects</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="mobile-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="floating-shapes">
+            <div class="shape"></div>
+            <div class="shape"></div>
+            <div class="shape"></div>
+        </div>
+        <div class="hero-content">
+            <h1>Kevin Lara</h1>
+            <div class="typewriter">
+                <span class="typewriter-text" id="typewriter"></span>
+            </div>
+            <a href="projects.html" class="btn">View My Work</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Kevin Lara. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenu = document.querySelector('.mobile-menu');
+        const navLinks = document.querySelector('.nav-links');
+
+        mobileMenu.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Add scroll effect to navigation
+        window.addEventListener('scroll', function() {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 100) {
+                nav.style.background = 'rgba(255, 255, 255, 0.98)';
+                nav.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.15)';
+            } else {
+                nav.style.background = 'rgba(255, 255, 255, 0.95)';
+                nav.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.1)';
+            }
+        });
+
+        // Realistic Typing Animation
+        const textArray = [
+            "Creative Developer & Designer",
+            "Web Developer", 
+            "Technical Support"
+        ];
+        
+        let currentTextIndex = 0;
+        let currentCharIndex = 0;
+        let isDeleting = false;
+        const typewriterElement = document.getElementById('typewriter');
+        
+        // Function to get random typing speed (like human typing)
+        function getTypingSpeed() {
+            if (isDeleting) {
+                return Math.random() * 50 + 30; // 30-80ms for deleting
+            } else {
+                // Slower for capital letters, faster for common letters
+                const currentChar = textArray[currentTextIndex][currentCharIndex];
+                if (currentChar === ' ') return 50; // Quick space
+                if (currentChar === currentChar.toUpperCase() && currentChar.match(/[A-Z]/)) {
+                    return Math.random() * 100 + 150; // 150-250ms for capitals
+                }
+                return Math.random() * 80 + 60; // 60-140ms for regular letters
+            }
+        }
+        
+        // Function to simulate typing mistakes (occasional pause)
+        function shouldPause() {
+            return Math.random() < 0.1; // 10% chance of brief pause
+        }
+        
+        function typeWriter() {
+            const currentText = textArray[currentTextIndex];
+            
+            if (isDeleting) {
+                // Remove characters (backspace effect)
+                typewriterElement.textContent = currentText.substring(0, currentCharIndex - 1);
+                currentCharIndex--;
+                
+                // If finished deleting
+                if (currentCharIndex === 0) {
+                    isDeleting = false;
+                    currentTextIndex = (currentTextIndex + 1) % textArray.length;
+                    setTimeout(typeWriter, 500 + Math.random() * 500); // Random pause before next
+                    return;
+                }
+            } else {
+                // Add characters (typing effect)
+                typewriterElement.textContent = currentText.substring(0, currentCharIndex + 1);
+                currentCharIndex++;
+                
+                // If finished typing current text
+                if (currentCharIndex === currentText.length) {
+                    setTimeout(() => {
+                        isDeleting = true;
+                        typeWriter();
+                    }, 2000 + Math.random() * 1000); // Stay displayed for 2-3 seconds
+                    return;
+                }
+            }
+            
+            // Get realistic typing speed
+            let speed = getTypingSpeed();
+            
+            // Occasional pause (like thinking or correcting)
+            if (shouldPause() && !isDeleting) {
+                speed += Math.random() * 300 + 200; // Add 200-500ms pause
+            }
+            
+            setTimeout(typeWriter, speed);
+        }
+        
+        // Start typing animation after page loads
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                typeWriter();
+            }, 1500); // Wait 1.5 seconds after page load
+        });
+    </script>
+</body>
+</html>
